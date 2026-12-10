@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRAFFICLAB</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #080b14;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  padding: 25px;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 55px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #64eaff;
+}
+
+.status {
+  color: #55e6a5;
+  font-size: 12px;
+}
+
+.hero {
+  margin-bottom: 35px;
+}
+
+.hero small {
+  color: #64eaff;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-size: 42px;
+  margin-top: 15px;
+}
+
+h1 span {
+  color: #64eaff;
+}
+
+.description {
+  color: #8993a9;
+  margin-top: 15px;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: #121a2b;
+  border: 1px solid #26344d;
+  border-radius: 15px;
+  padding: 23px;
+}
+
+.card p {
+  color: #8d9bb4;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.number {
+  font-size: 38px;
+  font-weight: bold;
+  margin-top: 15px;
+  color: #64eaff;
+}
+
+.control {
+  background: #121a2b;
+  border: 1px solid #26344d;
+  border-radius: 18px;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.control h2 {
+  margin-bottom: 12px;
+}
+
+.control p {
+  color: #8993a9;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+button {
+  cursor: pointer;
+}
+
+.main-button {
+  width: 100%;
+  max-width: 300px;
+  padding: 17px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg,#64eaff,#9586ff);
+  color: #080b14;
+  font-weight: 900;
+  letter-spacing: 2px;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.main-button:active {
+  transform: scale(.96);
+}
+
+#feedback {
+  color: #55e6a5;
+  font-size: 12px;
+  margin-top: 15px;
+  min-height: 18px;
+}
+
+.reset {
+  background: transparent;
+  border: 1px solid #34415a;
+  color: #8993a9;
+  padding: 9px 15px;
+  border-radius: 7px;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  color: #59647b;
+  font-size: 11px;
+  margin-top: 30px;
+  line-height: 1.8;
+}
+
+@media(max-width:500px) {
+  h1 {
+    font-size: 34px;
+  }
+
+  .card {
+    padding: 17px;
+  }
+
+  .number {
+    font-size: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <div class="logo">TRAFFICLAB.</div>
+  <div class="status">● SYSTEM READY</div>
+</header>
+
+<section class="hero">
+  <small>TRAFFIC ANALYTICS SYSTEM</small>
+
+  <h1>
+    Track Every<br>
+    <span>Single Click.</span>
+  </h1>
+
+  <p class="description">
+    Monitor button interactions through a simple
+    and lightweight traffic dashboard.
+  </p>
+</section>
+
+<section class="stats">
+
+  <div class="card">
+    <p>TOTAL BUTTON CLICKS</p>
+    <div class="number" id="total">0</div>
+  </div>
+
+  <div class="card">
+    <p>SESSION CLICKS</p>
+    <div class="number" id="session">0</div>
+  </div>
+
+</section>
+
+<section class="control">
+
+  <h2>Traffic Control</h2>
+
+  <p>
+    Press the button below to record
+    one interaction.
+  </p>
+
+  <button class="main-button" id="clickBtn">
+    CLICK HERE
+  </button>
+
+  <div id="feedback"></div>
+
+  <button class="reset" id="resetBtn">
+    RESET COUNTER
+  </button>
+
+</section>
+
+<footer>
+  TRAFFICLAB v1.0<br>
+  SINGLE FILE HTML DASHBOARD
+  <br>
+  Local browser counter only.
+</footer>
+
+</div>
+
+<script>
+let total = 0;
+let session = 0;
+
+try {
+  total = Number(
+    localStorage.getItem("trafficlab_total")
+  ) || 0;
+} catch(e) {}
+
+function updateDashboard() {
+  document.getElementById("total").textContent =
+    total.toLocaleString("id-ID");
+
+  document.getElementById("session").textContent =
+    session.toLocaleString("id-ID");
+}
+
+document.getElementById("clickBtn")
+.addEventListener("click", function() {
+
+  total++;
+  session++;
+
+  try {
+    localStorage.setItem(
+      "trafficlab_total",
+      total
+    );
+  } catch(e) {}
+
+  updateDashboard();
+
+  document.getElementById("feedback")
+  .textContent = "✓ CLICK RECORDED";
+});
+
+document.getElementById("resetBtn")
+.addEventListener("click", function() {
+
+  if (!confirm("Reset semua hitungan lokal?")) return;
+
+  total = 0;
+  session = 0;
+
+  try {
+    localStorage.removeItem("trafficlab_total");
+  } catch(e) {}
+
+  updateDashboard();
+
+  document.getElementById("feedback")
+  .textContent = "COUNTER RESET";
+});
+
+updateDashboard();
+</script>
+
+</body>
+  </html>
+    
